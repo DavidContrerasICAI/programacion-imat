@@ -11,10 +11,10 @@ def leer()->dict:
     Return:
         - dict: personas[nombre] = (ciudad, edad) 
     """
-    f_out = open("errores.txt", "w")
+    f_out = open("data/errores.txt", "w")
     personas = {}
     try:
-        nombre_fichero = "data/personas.csv"
+        nombre_fichero = "data/personas.csv"    # Se puede utilizar o el / o el \\
         with open(nombre_fichero, "r") as fichero:
             header = fichero.readline()
             for linea in fichero:
@@ -67,7 +67,7 @@ def limpiar_campos(linea:str)->tuple:
     return nombre, ciudad, edad
 
 def escribir(personas:dict)->None:
-    with open("data\\personas.txt", "w") as fichero:
+    with open("data\\personas.txt", "w") as fichero:    # Se puede utilizar o el / o el \\
         for nombre, valores in personas.items():
             ciudad, edad = valores
             fichero.write(f"{nombre}: {edad} vive en {ciudad}\n")
