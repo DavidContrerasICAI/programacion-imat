@@ -11,6 +11,7 @@ def leer()->dict:
     Return:
         - dict: personas[nombre] = (ciudad, edad) 
     """
+    f_out = open("errores.txt", "w")
     personas = {}
     try:
         nombre_fichero = "data/personas.csv"
@@ -21,15 +22,31 @@ def leer()->dict:
                     nombre, ciudad, edad = limpiar_campos(linea)
                     personas[nombre] = (ciudad, edad)
                 except ex.EdadError as error:
-                    print(error)
+                    print("Escribiendo a fichero de errores:", error)
+                    f_out.write(linea)
                 except ex.NombreError as error:
-                    print("******Este error tiene otra gestión distinta")
                     print(error)
     except FileNotFoundError as error:
         print(f"Fichero {nombre_fichero} encontrado")
+
+    f_out.close()
     return personas
 
 def limpiar_campos(linea:str)->tuple:
+    """
+    Limpia la línea del fichero de personas.
+
+    Args:
+        - línea de info de la persona
+        "Luis Alberto;22;Madrid"
+
+    Return:
+        - Tupla con la info:   ("Luis Alberto", 22, "Madrid")
+
+    Raises:
+        - EdadError: cuando la edad está fuera de [0, 99]
+        - NombreError: si nombre < 3 
+    """
     linea = linea.strip()
     campos = linea.split(";")
     nombre, edad, ciudad = campos

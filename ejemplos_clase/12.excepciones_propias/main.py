@@ -11,6 +11,10 @@ if __name__ == "__main__":
         nombre = input("Nombre: ")
     elif len(argumentos) == 2:
         nombre = argumentos[1]
+        if nombre == "FILE":
+            print("Buscando en fichero...")
+            with open("nombre.txt", "r") as fichero_nombre:
+                nombre = fichero_nombre.readline().strip()
     elif len(argumentos) == 3:
         nombre = argumentos[1] + " " + argumentos[2]
         #nombre = f"{argumentos[1]} {argumentos[2]}"
