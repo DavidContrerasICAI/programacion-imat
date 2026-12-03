@@ -1,4 +1,5 @@
 import excepciones as ex
+from constantes import *
 
 def leer()->dict:
     """
@@ -32,6 +33,9 @@ def leer()->dict:
     f_out.close()
     return personas
 
+def sumar(a, b):
+    return a + b
+
 def limpiar_campos(linea:str)->tuple:
     """
     Limpia la línea del fichero de personas.
@@ -52,10 +56,10 @@ def limpiar_campos(linea:str)->tuple:
     nombre, edad, ciudad = campos
     try:
         nombre = nombre.strip()
-        if len(nombre) < 3:
+        if len(nombre) < NUMERO_MINIMO_LETRAS_NOMBRE:
             raise ex.NombreError(f"El nombre {nombre} debe tener al menos 3 carcateres")
         edad = int(edad.strip())
-        if edad > 0 and edad < 99:
+        if edad > EDAD_MIN and edad < EDAD_MAX:
             ciudad = ciudad.strip()  
         else:
             # FATAL: return "", "", 0

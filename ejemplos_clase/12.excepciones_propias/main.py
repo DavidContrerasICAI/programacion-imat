@@ -1,8 +1,11 @@
 import funciones as f
 import sys
+from constantes import *
 
 if __name__ == "__main__":
     argumentos = sys.argv
+
+    print(EDAD_MAX)
 
     personas:dict = f.leer()
     print(personas)
@@ -20,7 +23,7 @@ if __name__ == "__main__":
         #nombre = f"{argumentos[1]} {argumentos[2]}"
 
     if nombre in personas:
-        print(personas[nombre])
+        print(f"La información de {nombre} es: {personas[nombre]}")
     else:
         print("no hay ningún", nombre)
     f.escribir(personas)
