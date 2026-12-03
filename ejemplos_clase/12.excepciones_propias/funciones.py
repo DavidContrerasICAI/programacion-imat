@@ -1,6 +1,24 @@
 import excepciones as ex
 from constantes import *
 
+def agregar_personas(diccionario:dict, nombre:str, edad:int)->int:
+    diccionario[nombre] = edad
+    return 1
+
+def validar_numero(n1:str, n2:str):
+    #if len(nombre) < 3:
+    #    raise NombreError
+    try:
+        a = 1
+        n1 = int(n1)
+        a = 2
+        n2 = int(n2)
+        a = 3
+    except ValueError as error:
+        raise ex.NumeroError
+
+    return a, n1, n2
+
 def leer()->dict:
     """
     Lee las personas del fichero con la estrutura:

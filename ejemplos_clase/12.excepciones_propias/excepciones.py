@@ -3,3 +3,6 @@ class EdadError(Exception):
 
 class NombreError(Exception):
     pass    # ToDo
+
+class NumeroError(Exception):
+    pass
